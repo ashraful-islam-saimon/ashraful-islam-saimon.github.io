@@ -124,14 +124,20 @@ dialog .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;heig
 .shelf-nav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:var(--card);color:var(--ink);font-size:20px;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
 /* app band */
 .app{background:var(--butter);color:#10304f}
-.app .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:center}
-.phone{justify-self:center;width:230px;aspect-ratio:9/19;border-radius:34px;background:#10304f;padding:10px;box-shadow:0 20px 40px rgba(16,48,79,.3);transform:rotate(-4deg)}
-.screen{height:100%;border-radius:26px;background:linear-gradient(180deg,#8fd3fb,#d8f0ff);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;gap:8px;position:relative;overflow:hidden}
-.screen .w{font-family:Fredoka;font-size:30px;font-weight:700;position:relative;z-index:0}
-.screen .w::after{content:"";position:absolute;left:-6%;right:-6%;bottom:8%;height:40%;background:#ffd95a;border-radius:40%;z-index:-1;transform:rotate(-2deg)}
-.screen .bn{font-size:20px;font-weight:800}
-.screen .ex{font-size:12px;color:#2c5272;font-style:italic}
-.dots{display:flex;gap:8px}.dots i{width:10px;height:10px;border-radius:50%;background:#10304f;animation:float 1.2s ease-in-out infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}
+.app .wrap{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:48px;align-items:center}
+.vps{display:flex;justify-content:center;align-items:center}
+.vp{flex:0 1 200px;min-width:0;border:0;padding:0;background:none;color:inherit;font:inherit;cursor:pointer;position:relative;transition:transform .25s}
+.vp:nth-child(1){transform:rotate(-5deg)}.vp:nth-child(3){transform:rotate(5deg)}
+.vp:nth-child(2){flex-basis:226px;z-index:1;margin:0 -8px}
+.vp .case{display:block;position:relative;aspect-ratio:1080/2340;border-radius:13%/6%;overflow:hidden;border:7px solid #10304f;background:#10304f;box-shadow:0 18px 34px rgba(16,48,79,.32)}
+.vp .case::after{content:"";position:absolute;top:1.6%;left:50%;width:5%;aspect-ratio:1;border-radius:50%;background:#0a1c30;transform:translateX(-50%)}
+.vp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s}.vp img.on{opacity:1}
+.vp b{display:block;margin-top:10px;font-family:Fredoka;font-size:16px;text-align:center}
+.vp b small{display:block;font-family:Nunito;font-size:14px;font-weight:700}
+@media(hover:hover){.vp:hover{transform:translateY(-6px)}}
+.vhint{text-align:center;font-weight:700;margin:14px auto 0!important}
+.vname{display:flex;align-items:center;gap:14px;margin-bottom:14px}.vname img{width:60px;height:60px;border-radius:14px}.vname .hi{margin:0;line-height:1.1}.vname strong{font-family:Fredoka;font-size:22px;line-height:1.1}
+.vfacts{display:flex;flex-wrap:wrap;gap:6px 26px;margin:4px 0 22px;font-weight:700}.vfacts b{font-family:Fredoka;font-size:24px}
 .app p{max-width:58ch}.app a.btn{background:#fff}
 .app ul{padding-inline-start:20px;margin:10px 0 22px;font-weight:700}
 /* contact */
@@ -155,7 +161,7 @@ dialog .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radi
 .portrait{width:min(60vw,320px)}.totals{grid-template-columns:repeat(2,minmax(0,1fr))}.totals div{border-bottom:2px dashed var(--line)}
 .lhead{display:none}.entry{grid-template-columns:minmax(0,1fr);gap:6px}.fig-col{text-align:start}.fig-col strong{display:inline;font-size:24px;margin-inline-end:6px}}
 @media(max-width:700px){html{scroll-padding-top:112px}.reels{display:flex;justify-content:center;padding-bottom:10px}.reel{display:none;width:min(78vw,max(200px,calc((100vh - 240px) * 9 / 16 + 16px)))}.reel.cur{display:block}.frame video{pointer-events:none}.reel:nth-child(2){transform:none}}
-@media(max-width:600px){.hero .wrap{gap:18px}.hero .portrait{order:-1;width:min(100%,360px);aspect-ratio:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.disc{position:relative;width:86%;margin:0 auto 6px;aspect-ratio:1;grid-column:1/-1}.tag{position:static;animation:none;font-size:11px;line-height:1.25;padding:8px 6px;border-radius:12px;box-shadow:0 3px 0 var(--ink);white-space:normal;text-align:center}.tag big{font-size:20px}nav .wrap{padding-bottom:4px}nav .links-top{display:flex;width:100%;gap:18px;overflow-x:auto;scrollbar-width:none;order:3;padding-bottom:6px}nav .links-top::-webkit-scrollbar{display:none}nav .links-top a{flex:none;font-size:14px;padding:6px 0}.phone{width:150px}.workpic{max-width:170px}.mbar{display:grid}body{padding-bottom:72px}.hero .wrap{text-align:left}.totals div:last-child{grid-column:1/-1}}
+@media(max-width:600px){.hero .wrap{gap:18px}.hero .portrait{order:-1;width:min(100%,360px);aspect-ratio:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.disc{position:relative;width:86%;margin:0 auto 6px;aspect-ratio:1;grid-column:1/-1}.tag{position:static;animation:none;font-size:11px;line-height:1.25;padding:8px 6px;border-radius:12px;box-shadow:0 3px 0 var(--ink);white-space:normal;text-align:center}.tag big{font-size:20px}nav .wrap{padding-bottom:4px}nav .links-top{display:flex;width:100%;gap:18px;overflow-x:auto;scrollbar-width:none;order:3;padding-bottom:6px}nav .links-top::-webkit-scrollbar{display:none}nav .links-top a{flex:none;font-size:14px;padding:6px 0}.workpic{max-width:170px}.mbar{display:grid}body{padding-bottom:72px}.hero .wrap{text-align:left}.totals div:last-child{grid-column:1/-1}}
 
 /* ===== PHONE LAYOUT (desktop untouched) ===== */
 @media(max-width:700px){
@@ -228,9 +234,9 @@ nav .wrap{padding:10px 16px;flex-wrap:nowrap}nav .links-top{display:none!importa
 .cert{flex:0 0 78vw}
 .shelf{margin:0 -16px;padding:6px 16px 18px;scroll-padding-left:16px}
 /* app */
-.app .wrap{grid-template-columns:96px minmax(0,1fr)!important;gap:18px;align-items:center}
-.phone{width:96px!important;border-radius:20px;padding:5px;transform:rotate(-6deg)}
-.screen{border-radius:16px;padding:6px}.screen svg{width:60px}.screen .w{font-size:16px}.dots i{width:6px;height:6px}
+.app .wrap{grid-template-columns:minmax(0,1fr);gap:22px}
+.vfacts{gap:6px 16px;font-size:14px}.vfacts b{font-size:20px}
+.vp{flex:1 1 31%}.vp:nth-child(2){flex:1 1 38%;margin:0 -6px}.vp .case{border-width:4px}.vp b{font-size:13px;margin-top:8px}
 .app h2{font-size:24px}.app p{font-size:14px}.app .btns{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.app .btn{min-height:42px;font-size:14px}
 /* contact */
 footer .wrap{text-align:center;gap:20px}
@@ -276,7 +282,7 @@ dialog img{max-height:78vh}
 <p class="hi">Hi, I'm</p>
 <h1 class="name"><span class="brush">Ashraful</span> Islam</h1>
 <p class="role">Accounting graduate, University of Dhaka. I lead teams, edit video ads for global brands and build apps.</p>
-<p class="lede">I'm doing an MBA in Accounting and working at the same time. I've helped run operations for 400+ writers, been a nationally top-5 campus ambassador, and now edit and dub ads for a US agency in 12+ languages, using AI tools only for the translation work. My first Android app is on its way.</p>
+<p class="lede">I'm doing an MBA in Accounting and working at the same time. I've helped run operations for 400+ writers, been a nationally top-5 campus ambassador, and now edit and dub ads for a US agency in 12+ languages, using AI tools only for the translation work. I also built Vocaphor, an Android app that shows you a new word every time you unlock your phone.</p>
 <div class="btns"><a class="btn y" href="#video" id="watchcv">▶ Watch my video CV</a><a class="btn d-only" href="#contact">Get in touch</a><a class="btn m-only" href="tel:+8801720073252"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call me</a></div>
 </div>
 <div class="portrait"><div class="disc"><div class="blob"></div><img src="img/me3.jpg" alt="Portrait of Ashraful Islam" width="600" height="600"></div>
@@ -322,12 +328,19 @@ dialog img{max-height:78vh}
 </div></section>
 
 <section id="app" class="band app"><div class="wrap">
-<div class="phone" aria-hidden="true"><div class="screen"><svg viewBox="0 0 120 60" width="120"><g fill="#fff"><ellipse cx="60" cy="40" rx="48" ry="17"/><circle cx="42" cy="30" r="18"/><circle cx="70" cy="24" r="22"/></g></svg><span class="w">Soon</span><span class="dots"><i></i><i></i><i></i></span></div></div>
+<div><div class="vps">
+<button class="vp" type="button" aria-label="Pink Palace theme with Arabic meanings. Show another word"><span class="case"><img class="on" src="img/v-palace-1.jpg" alt="Vocaphor wallpaper in the Pink Palace theme showing the word protocol with its Arabic meaning" width="600" height="1300" loading="lazy"><img src="img/v-palace-2.jpg" alt="" width="600" height="1300" loading="lazy"></span><b>Pink Palace<small>Arabic</small></b></button>
+<button class="vp" type="button" aria-label="Sketch theme with Bangla meanings. Show another word"><span class="case"><img class="on" src="img/v-sketch-1.jpg" alt="Vocaphor wallpaper in the Sketch theme showing the word captivate with its Bangla meaning" width="600" height="1300" loading="lazy"><img src="img/v-sketch-2.jpg" alt="" width="600" height="1300" loading="lazy"></span><b>Sketch<small>Bangla</small></b></button>
+<button class="vp" type="button" aria-label="Cosmos theme with Japanese meanings. Show another word"><span class="case"><img class="on" src="img/v-cosmos-1.jpg" alt="Vocaphor wallpaper in the Cosmos theme showing the word hypothetical with its Japanese meaning" width="600" height="1300" loading="lazy"><img src="img/v-cosmos-2.jpg" alt="" width="600" height="1300" loading="lazy"></span><b>Cosmos<small>Japanese</small></b></button>
+</div><p class="vhint">Tap a phone to unlock a new word</p></div>
 <div>
-<p class="hi" style="color:#10304f">What I'm building</p>
-<h2>My first app is coming soon</h2>
-<p>I'm building my first Android app for students in Bangladesh, and it will launch on Google Play. I'm keeping the details under wraps until launch day.</p>
-<div class="btns"><span class="btn" style="cursor:default">Coming soon to Google Play</span><a class="btn" href="privacy.html">App privacy policy</a></div>
+<div class="vname"><img src="img/v-icon.png" alt="" width="160" height="160"><div><p class="hi" style="color:#10304f">My first app</p><strong>Vocaphor</strong></div></div>
+<h2>Unlock your phone, learn a word</h2>
+<p>If you've prepared for a job exam, an admission test or IELTS, you know the hard part isn't finding new words. It's remembering them. Flashcards, mnemonics and pictures all help, but only when you sit down to study.</p>
+<p>So I put them where you already look. Vocaphor turns your wallpaper into an illustrated word card and changes it every time you unlock your phone. You learn all day without opening an app.</p>
+<p>That's how I like to solve problems: find what really gets in the way, then remove it.</p>
+<div class="vfacts"><span><b>2,070</b> words</span><span><b>43+</b> languages</span><span><b>20+</b> themes</span></div>
+<div class="btns"><!-- When public: <a class="btn" href="https://play.google.com/store/apps/details?id=com.vocaphor.app" target="_blank" rel="noopener">Get it on Google Play</a> --><span class="btn" style="cursor:default">Coming soon to Google Play</span><a class="btn" href="https://ashraful-islam-saimon.github.io/vocaphor-privacy/" target="_blank" rel="noopener">App privacy policy</a></div>
 </div></div></section>
 
 <footer id="contact" class="band"><div class="wrap">
@@ -482,6 +495,8 @@ lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(gi-1);if(e.key==='
 document.getElementById('lbx').addEventListener('click',()=>lb.close());
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 }
+
+document.querySelectorAll('.vp').forEach(v=>v.addEventListener('click',()=>v.querySelectorAll('img').forEach(i=>i.classList.toggle('on'))));
 </script>
 </body>
 </html>
