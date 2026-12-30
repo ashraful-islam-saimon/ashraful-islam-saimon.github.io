@@ -138,6 +138,33 @@ dialog .nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;heig
 .vhint{text-align:center;font-weight:700;margin:14px auto 0!important}
 .vname{display:flex;align-items:center;gap:14px;margin-bottom:14px}.vname img{width:60px;height:60px;border-radius:14px}.vname .hi{margin:0;line-height:1.1}.vname strong{font-family:Fredoka;font-size:22px;line-height:1.1}
 .vfacts{display:flex;flex-wrap:wrap;gap:6px 26px;margin:4px 0 22px;font-weight:700}.vfacts b{font-family:Fredoka;font-size:24px}
+/* trailer: a locked phone on its side */
+.btn.gp{background:#10304f!important;color:#fff;border-color:#10304f;box-shadow:0 4px 0 #0a1c30}
+.app .wrap+.trail{margin-top:clamp(40px,5vw,64px)}
+.trail{max-width:1040px;margin-inline:auto}
+.trail .dev{position:relative;max-width:calc((100svh - 230px)*16/9 + 60px);min-width:min(100%,560px);margin:0 auto;background:#10304f;border-radius:44px;padding:14px 34px;box-shadow:0 26px 50px rgba(16,48,79,.34)}
+.trail .dev::before{content:"";position:absolute;left:12px;top:50%;width:11px;height:11px;border-radius:50%;background:#0a1c30;transform:translateY(-50%)}
+.trail .dev::after{content:"";position:absolute;top:-4px;right:20%;width:74px;height:5px;border-radius:4px 4px 0 0;background:#0a1c30}
+.trail .scr{position:relative;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#0a1c30}
+.trail video{position:absolute;inset:0;width:100%;height:100%;display:block}
+.lock{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4.5% 6% 5%;color:#fff;text-align:center;cursor:pointer;background:linear-gradient(180deg,rgba(10,28,48,.86),rgba(12,36,60,.66) 45%,rgba(10,28,48,.86)),url(vid/vocaphor.jpg) center/cover;transition:transform .55s cubic-bezier(.6,0,.2,1),opacity .55s,visibility 0s .55s}
+.trail.open .lock{transform:translateY(-102%);opacity:.4;visibility:hidden}
+.lock .clk{font-family:Fredoka;font-weight:600;font-size:clamp(38px,8.4vw,92px);line-height:1;display:block;font-variant-numeric:tabular-nums}
+.lock .day{display:block;font-weight:700;font-size:clamp(12px,1.5vw,17px);margin-top:4px}
+.noti{display:flex;align-items:center;gap:12px;text-align:left;background:rgba(255,255,255,.94);color:#10304f;border-radius:18px;padding:10px 16px 10px 10px;max-width:420px;line-height:1.3}
+.noti img{width:46px;height:46px;border-radius:12px;flex:none}.noti b{display:block;font-family:Fredoka;font-weight:600;font-size:17px}.noti span{font-weight:600;font-size:14px}
+.sld{position:relative;width:min(320px,82%);height:60px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:rgba(10,28,48,.62);color:#fff;font:800 16px Nunito,sans-serif;padding:0 14px 0 62px;cursor:pointer;touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.sld i{position:absolute;left:4px;top:4px;width:48px;height:48px;border-radius:50%;background:var(--butter);color:#10304f;display:grid;place-items:center;transition:transform .25s}
+.sld.drag i{transition:none}.sld svg{width:22px;height:22px;margin-left:3px}
+.sld:focus-visible,.chs button:focus-visible{outline:3px solid #10304f;outline-offset:3px}.sld:focus-visible{outline-color:#fff}
+@keyframes nudge{0%,70%,100%{transform:none}80%{transform:translateX(16px)}90%{transform:translateX(0)}}
+.trail:not(.open) .sld:not(.drag) i{animation:nudge 3.2s ease-in-out infinite}
+.fin{position:absolute;inset:0;z-index:3;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(rgba(10,28,48,.84),rgba(10,28,48,.84)),url(vid/vocaphor.jpg) center/cover;color:#fff;text-align:center;padding:16px}
+.trail.done .fin{display:flex}.fin strong{font-family:Fredoka;font-weight:600;font-size:clamp(20px,3.4vw,36px);line-height:1.1}
+.fin .btns{justify-content:center}.app .fin .btn{background:#fff;color:#10304f;border-color:#fff;box-shadow:none;font:800 16px Nunito,sans-serif;cursor:pointer}.app .fin .btn.y{background:var(--butter);border-color:var(--butter)}
+.app .chs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.chs button{min-height:44px;border:2px solid #10304f;border-radius:999px;background:transparent;color:#10304f;font:800 15px Nunito,sans-serif;padding:0 16px;cursor:pointer}
+.chs button:hover{background:rgba(255,255,255,.5)}.chs button.on{background:#10304f;color:#fff}
 .app p{max-width:58ch}.app a.btn{background:#fff}
 .app ul{padding-inline-start:20px;margin:10px 0 22px;font-weight:700}
 /* contact */
@@ -237,6 +264,12 @@ nav .wrap{padding:10px 16px;flex-wrap:nowrap}nav .links-top{display:none!importa
 .app .wrap{grid-template-columns:minmax(0,1fr);gap:22px}
 .vfacts{gap:6px 16px;font-size:14px}.vfacts b{font-size:20px}
 .vp{flex:1 1 31%}.vp:nth-child(2){flex:1 1 38%;margin:0 -6px}.vp .case{border-width:4px}.vp b{font-size:13px;margin-top:8px}
+.trail .dev{padding:7px 18px;border-radius:24px;min-width:0;margin-inline:-6px}.trail .dev::before{left:5px;width:8px;height:8px}.trail .scr{border-radius:12px}
+.lock{padding:10px 12px 12px}.lock .clk{font-size:34px}.lock .day{font-size:12px;margin-top:1px}
+.noti{padding:6px 12px 6px 6px;gap:8px;border-radius:13px}.noti img{width:32px;height:32px;border-radius:8px}.noti b{font-size:14px}.noti span{font-size:12px}
+.sld{height:46px;width:230px;font-size:14px;padding:0 10px 0 48px}.sld i{width:36px;height:36px;left:3px;top:3px}.sld svg{width:17px;height:17px}
+.fin{gap:10px}.app .fin .btns{flex-direction:row;flex-wrap:nowrap;align-items:center}.app .fin .btn{font-size:13px;padding:0 13px;min-height:44px;white-space:nowrap}
+.app .chs{gap:7px;margin-top:14px}.chs button{font-size:13px;padding:0 12px}
 .app h2{font-size:24px}.app p{font-size:14px}.app .btns{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.app .btn{min-height:42px;font-size:14px}
 /* contact */
 footer .wrap{text-align:center;gap:20px}
@@ -340,8 +373,17 @@ dialog img{max-height:78vh}
 <p>So I put them where you already look. Vocaphor turns your wallpaper into an illustrated word card and changes it every time you unlock your phone. You learn all day without opening an app.</p>
 <p>That's how I like to solve problems: find what really gets in the way, then remove it.</p>
 <div class="vfacts"><span><b>2,070</b> words</span><span><b>43+</b> languages</span><span><b>20+</b> themes</span></div>
-<div class="btns"><!-- When public: <a class="btn" href="https://play.google.com/store/apps/details?id=com.vocaphor.app" target="_blank" rel="noopener">Get it on Google Play</a> --><span class="btn" style="cursor:default">Coming soon to Google Play</span><a class="btn" href="https://ashraful-islam-saimon.github.io/vocaphor-privacy/" target="_blank" rel="noopener">App privacy policy</a></div>
-</div></div></section>
+<div class="btns"><a class="btn gp" href="https://play.google.com/store/apps/details?id=com.vocaphor.app" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Get it on Google Play</a><a class="btn" href="https://ashraful-islam-saimon.github.io/vocaphor-privacy/" target="_blank" rel="noopener">App privacy policy</a></div>
+</div></div>
+<div class="trail" id="trail"><div class="dev"><div class="scr">
+<video src="vid/vocaphor.mp4" preload="none" playsinline aria-label="Vocaphor trailer, 45 seconds"></video>
+<div class="lock"><div><span class="clk" id="tclk">10:24</span><span class="day" id="tday">Vocaphor</span></div>
+<div class="noti"><img src="img/v-icon.png" alt="" width="160" height="160"><div><b>Vocaphor</b><span>See the whole app in 45 seconds</span></div></div>
+<button class="sld" id="tsld" type="button" aria-label="Unlock and play the Vocaphor trailer with sound"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></i><span>Slide or tap to unlock</span></button></div>
+<div class="fin"><strong>Your turn. Unlock a word.</strong><div class="btns"><a class="btn y" href="https://play.google.com/store/apps/details?id=com.vocaphor.app" target="_blank" rel="noopener">Get it on Google Play</a><button class="btn" id="tagain" type="button">Watch again</button></div></div>
+</div></div>
+<ul class="chs" aria-label="Jump to a part of the trailer"><li><button type="button" data-t="0">Every unlock</button></li><li><button type="button" data-t="10.6">Double-tap</button></li><li><button type="button" data-t="14.1">The whole word</button></li><li><button type="button" data-t="18.9">Your layout</button></li><li><button type="button" data-t="23.8">40+ languages</button></li><li><button type="button" data-t="27.6">20+ themes</button></li><li><button type="button" data-t="32">Tests</button></li><li><button type="button" data-t="38.6">Progress</button></li></ul>
+</div></section>
 
 <footer id="contact" class="band"><div class="wrap">
 <img class="workpic" src="img/p-at-work.jpg" alt="Ashraful Islam working at a laptop" width="588" height="840">
@@ -497,6 +539,24 @@ lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 }
 
 document.querySelectorAll('.vp').forEach(v=>v.addEventListener('click',()=>v.querySelectorAll('img').forEach(i=>i.classList.toggle('on'))));
+
+/* trailer */
+(()=>{const T=document.getElementById('trail');if(!T)return;const v=T.querySelector('video'),L=T.querySelector('.lock'),S=document.getElementById('tsld'),K=S.querySelector('i'),C=[...T.querySelectorAll('.chs button')];
+ const tick=()=>{const d=new Date();document.getElementById('tclk').textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});document.getElementById('tday').textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})};tick();setInterval(tick,15000);
+ const others=[...document.querySelectorAll('.reel video')];
+ const go=t=>{T.classList.add('open');T.classList.remove('done');v.controls=true;v.muted=false;const seek=()=>{v.currentTime=t};if(v.readyState)seek();else if(t)v.addEventListener('loadedmetadata',seek,{once:true});v.play().catch(()=>{});K.style.transform=''};
+ v.addEventListener('play',()=>{T.classList.remove('done');others.forEach(o=>o.pause())});others.forEach(o=>o.addEventListener('play',()=>v.pause()));
+ v.addEventListener('ended',()=>{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});v.controls=false;T.classList.add('done')});
+ v.addEventListener('timeupdate',()=>{let k=-1;C.forEach((b,i)=>{if(v.currentTime>=+b.dataset.t-.15)k=i});C.forEach((b,i)=>b.classList.toggle('on',i===k&&T.classList.contains('open')&&!v.ended))});
+ C.forEach(b=>b.addEventListener('click',()=>{go(+b.dataset.t);T.querySelector('.dev').scrollIntoView({block:'nearest',behavior:'smooth'})}));
+ document.getElementById('tagain').addEventListener('click',()=>go(0));
+ let x0=null,dx=0,moved=false;
+ S.addEventListener('pointerdown',e=>{x0=e.clientX;dx=0;moved=false;S.classList.add('drag');try{S.setPointerCapture(e.pointerId)}catch(_){}});
+ S.addEventListener('pointermove',e=>{if(x0===null)return;const m=S.clientWidth-K.offsetWidth-8;dx=Math.max(0,Math.min(m,e.clientX-x0));if(Math.abs(e.clientX-x0)>8)moved=true;K.style.transform='translateX('+dx+'px)'});
+ const end=()=>{if(x0===null)return;x0=null;S.classList.remove('drag');K.style.transform=''};
+ S.addEventListener('pointerup',()=>{const m=S.clientWidth-K.offsetWidth-8;const ok=x0!==null&&moved&&dx>m*.55;end();if(ok)go(0)});S.addEventListener('pointercancel',end);
+ L.addEventListener('click',()=>{if(moved){moved=false;return}go(0)});
+})();
 </script>
 </body>
 </html>
